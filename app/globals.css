@@ -1,0 +1,583 @@
+/* Scan only real source: data/asset folders (base64 in public/ds/_ds_bundle.js, Drive exports)
+   produce junk arbitrary-value classes containing "/*", which comment out the rest of the CSS. */
+/* DS bundle utilities (public/ds/_ds_bundle.layered.css) sit between preflight and app utilities */
+@layer theme, base, ds, components, utilities;
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+@source not "../lib/inventory.ts";
+
+/* Headings: Tenez (Adobe Fonts, loaded in layout) with Resita as fallback; Altone = sub-headings + body */
+@font-face {
+  font-family: Resita;
+  src: url("/fonts/Resita.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Altone;
+  src: url("/fonts/Altone-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Altone;
+  src: url("/fonts/Altone-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Altone;
+  src: url("/fonts/Altone-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-body: Altone, system-ui, sans-serif;
+  --font-display: Altone, system-ui, sans-serif;
+  --font-editorial: tenez, Resita, Georgia, "Times New Roman", serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-editorial);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--color-bg-surface, #fff);
+  color: var(--color-text-primary, #0d2440);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Frosted CTAs over photography */
+.even-cta-frost {
+  background: color-mix(in srgb, var(--color-text-on-image) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-text-on-image) 55%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+.even-cta-frost:hover {
+  background: color-mix(in srgb, var(--color-text-on-image) 20%, transparent);
+  border-color: color-mix(in srgb, var(--color-text-on-image) 85%, transparent);
+}
+
+@media (max-width: 767px) {
+  .luxury-btn-light,
+  .luxury-btn-outline,
+  .luxury-btn-primary {
+    height: 42px !important;
+    padding: 0 22px !important;
+    font-size: 10px !important;
+    letter-spacing: 0.18em !important;
+  }
+}
+
+.luxury-btn-light {
+  background: color-mix(in srgb, var(--color-text-on-dark) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-text-on-dark) 55%, transparent) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+.luxury-btn-light:hover {
+  background: color-mix(in srgb, var(--color-text-on-dark) 20%, transparent) !important;
+  border-color: color-mix(in srgb, var(--color-text-on-dark) 85%, transparent) !important;
+}
+
+.even-bar-clearance {
+  height: 0;
+}
+body[data-mobile-bar] .even-bar-clearance {
+  height: 80px;
+}
+
+.even-whatsapp {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, bottom 0.2s ease;
+}
+.even-whatsapp:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.24);
+}
+@media (max-width: 767px) {
+  .even-whatsapp {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+  /* Detail pages show a fixed bottom bar on mobile — sit above it. */
+  body[data-mobile-bar] .even-whatsapp {
+    bottom: 96px;
+  }
+}
+
+.even-tag-frost {
+  background: color-mix(in srgb, var(--color-text-on-image) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-text-on-image) 38%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Selected Stays carousel — explicit sizes so cards never stretch full-bleed */
+.even-stay-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  margin-top: 2rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  scroll-padding-left: 1.5rem;
+}
+.even-stay-track::-webkit-scrollbar {
+  display: none;
+}
+.even-stay-slide {
+  flex: 0 0 78vw;
+  max-width: 78vw;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+}
+.even-stay-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-bg-accent, #f3f1ed);
+}
+.even-stay-media img {
+  object-fit: cover;
+  transition: transform 1400ms ease-out;
+}
+.even-stay-slide:hover .even-stay-media img {
+  transform: scale(1.04);
+}
+@media (min-width: 640px) {
+  .even-stay-slide {
+    flex-basis: 340px;
+    max-width: 340px;
+  }
+}
+@media (min-width: 768px) {
+  .even-stay-track {
+    padding-left: 0;
+    padding-right: 0;
+    scroll-padding-left: 0;
+    margin-top: 2.5rem;
+  }
+  .even-stay-slide {
+    flex-basis: calc((100% - 3rem) / 3);
+    max-width: calc((100% - 3rem) / 3);
+  }
+}
+@media (min-width: 1024px) {
+  .even-stay-track {
+    gap: 2rem;
+  }
+  .even-stay-slide {
+    flex-basis: calc((100% - 4rem) / 3);
+    max-width: calc((100% - 4rem) / 3);
+  }
+}
+
+/* Travel & Lifestyle mosaic */
+.even-lifestyle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.even-lifestyle-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+.even-lifestyle-card img {
+  object-fit: cover;
+  transition: transform 1200ms ease;
+}
+.even-lifestyle-card:hover img {
+  transform: scale(1.03);
+}
+.even-lifestyle-wide {
+  aspect-ratio: 3 / 2;
+}
+.even-lifestyle-tile {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 768px) {
+  .even-lifestyle-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+  }
+  .even-lifestyle-wide {
+    grid-column: span 3;
+  }
+  .even-lifestyle-tile {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
+  .even-lifestyle-grid {
+    gap: 2.25rem;
+  }
+}
+
+/* Ensure primary CTA matches DS when class is present */
+a.luxury-btn-primary,
+button.luxury-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-action-primary-text, #fff);
+  background: var(--color-action-primary, #0d2440);
+  border: 1px solid var(--color-action-primary, #0d2440);
+  border-radius: 2px;
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+a.luxury-btn-primary:hover,
+button.luxury-btn-primary:hover {
+  background: var(--color-action-accent, #1a3a5c);
+  border-color: var(--color-action-accent, #1a3a5c);
+}
+
+a.luxury-btn-outline,
+button.luxury-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-primary, #0d2440);
+  background: transparent;
+  border: 1px solid var(--color-border-strong, #0d2440);
+  border-radius: 2px;
+}
+
+.luxury-input {
+  height: 48px;
+  padding: 0 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-primary, #0d2440);
+  background: var(--color-bg-surface, #fff);
+  border: 1px solid var(--color-border, #ddd);
+  border-radius: 2px;
+  outline: none;
+}
+textarea.luxury-input {
+  height: auto;
+  padding: 12px 14px;
+}
+.luxury-input:focus {
+  border-color: var(--color-border-strong, #0d2440);
+}
+
+/* Refine trigger polish */
+button.hidden.sm\:inline-flex.absolute.right-0,
+button.inline-flex.text-xs.tracking-\[0\.15em\].uppercase {
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-bg-surface);
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+  color: var(--color-text-muted) !important;
+  gap: 10px !important;
+  transition: border-color 250ms, color 250ms;
+}
+button.hidden.sm\:inline-flex.absolute.right-0 {
+  padding: 0 18px;
+}
+button.inline-flex.text-xs.tracking-\[0\.15em\].uppercase {
+  width: 36px;
+  justify-content: center;
+}
+button.hidden.sm\:inline-flex.absolute.right-0:hover,
+button.inline-flex.text-xs.tracking-\[0\.15em\].uppercase:hover {
+  border-color: var(--color-action-accent);
+  color: var(--color-action-accent) !important;
+}
+button.hidden.sm\:inline-flex.absolute.right-0 > span.text-gold,
+button.inline-flex.text-xs.tracking-\[0\.15em\].uppercase > span.text-gold {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   Skeleton shimmer — warm neutral base with a soft light sweep.
+   ------------------------------------------------------------------ */
+.even-skeleton {
+  --sk-base: color-mix(in srgb, var(--color-text-primary, #0d2440) 7%, var(--color-bg-accent, #f1eee9));
+  --sk-shine: color-mix(in srgb, #ffffff 70%, var(--sk-base));
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sk-base);
+  isolation: isolate;
+}
+.even-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    var(--sk-shine) 50%,
+    transparent 80%
+  );
+  opacity: 0.85;
+  animation: even-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+/* Bones laid over a dark/hero placeholder */
+.even-skeleton--dark {
+  --sk-base: rgba(255, 255, 255, 0.16);
+  --sk-shine: rgba(255, 255, 255, 0.28);
+}
+/* Photo viewer placeholder: centred over the photo area (which has 24px of bottom padding),
+   and low contrast so it sits quietly on the dark backdrop while the photo loads. */
+.even-skeleton.even-lightbox-skeleton {
+  --sk-base: rgba(255, 255, 255, 0.05);
+  --sk-shine: rgba(255, 255, 255, 0.09);
+  position: absolute;
+  top: calc(50% - 12px);
+  left: 50%;
+  translate: -50% -50%;
+  width: min(72vw, 920px);
+  height: min(62vh, 620px);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.even-skeleton--hero {
+  --sk-base: color-mix(in srgb, var(--color-action-primary, #0d2440) 18%, var(--color-bg-accent, #f1eee9));
+  --sk-shine: color-mix(in srgb, #ffffff 22%, var(--sk-base));
+}
+.even-skeleton--hero::after {
+  animation-duration: 2.2s;
+}
+
+@keyframes even-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Reduced motion: no sweeping highlight, just a slow, gentle breathe */
+@media (prefers-reduced-motion: reduce) {
+  .even-skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+  .even-skeleton {
+    animation: even-skeleton-breathe 2s ease-in-out infinite;
+  }
+}
+@keyframes even-skeleton-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Home hero: full viewport height on every breakpoint */
+.even-home-hero .even-hero--full {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Season, concierge and membership heroes: taller on large screens only */
+@media (min-width: 1024px) {
+  .even-tall-hero .even-hero--medium { min-height: clamp(560px, 70vh, 800px); }
+}
+
+/* About hero: taller than the shared "tall" preset, short of the full-screen home hero */
+.even-about-hero .even-hero--tall { min-height: clamp(460px, 68svh, 640px); }
+@media (min-width: 1024px) {
+  .even-about-hero .even-hero--tall { min-height: clamp(560px, 74vh, 720px); }
+}
+
+/* Property ski map: neutral street map so the coloured ski runs stand out */
+.even-map-base { filter: grayscale(1) brightness(1.06) contrast(0.92); }
+
+/* Villas "Coming soon" dialog */
+.even-villas-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 16, 31, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: even-villas-fade 0.3s ease;
+}
+.even-villas-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: var(--color-bg-surface, #fff);
+  border-radius: 2px;
+  box-shadow: 0 24px 80px rgba(2, 16, 31, 0.35);
+  animation: even-villas-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.even-villas-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.even-villas-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+.even-villas-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 16, 31, 0.35), transparent 55%);
+}
+.even-villas-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text-primary, #02101f);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.even-villas-close:hover {
+  background: #fff;
+}
+.even-villas-body {
+  padding: 32px 36px 28px;
+  text-align: center;
+}
+.even-villas-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.even-villas-title {
+  margin-top: 12px;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+.even-villas-text {
+  margin: 16px auto 0;
+  max-width: 340px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+.even-villas-cta {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  border-radius: 2px;
+  background: #25d366;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
+}
+.even-villas-cta:hover {
+  background: #1ebe5b;
+}
+.even-villas-later {
+  margin-top: 14px;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.even-villas-later:hover {
+  color: var(--color-text-primary);
+}
+@keyframes even-villas-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes even-villas-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 480px) {
+  .even-villas-body { padding: 26px 22px 22px; }
+  .even-villas-title { font-size: 28px; }
+}

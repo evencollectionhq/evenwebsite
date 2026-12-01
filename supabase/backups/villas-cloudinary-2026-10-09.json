@@ -1,0 +1,196 @@
+[
+  {
+    "id": "villa-des-cedres",
+    "slug": "villa-des-cedres",
+    "name": "Villa des Cèdres",
+    "location": "Courchevel 1850",
+    "guests": 12,
+    "bedrooms": 6,
+    "price_from": 18500,
+    "description": "A south-facing alpine villa with a heated pool, cedar terrace and views over the Courchevel valley. Six ensuite bedrooms, a chef’s kitchen and a cinema room make it ideal for a summer house party.",
+    "about": "Set above the village with afternoon sun on the terrace. Staff can be arranged for breakfast, housekeeping and a private chef. The pool is heated through the summer season.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Sauna",
+      "Garage",
+      "TV",
+      "Wine cellar"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539844/even/properties/villa-des-cedres/01.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539845/even/properties/villa-des-cedres/02.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539846/even/properties/villa-des-cedres/03.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539847/even/properties/villa-des-cedres/04.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539847/even/properties/villa-des-cedres/05.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-10-09T09:57:28.472+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-des-allues",
+    "slug": "villa-des-allues",
+    "name": "Villa des Allues",
+    "location": "Méribel",
+    "guests": 14,
+    "bedrooms": 7,
+    "price_from": 19800,
+    "description": "A large Méribel villa for two families: seven bedrooms, a pool looking onto the valley, a games room and a long terrace for evening meals.",
+    "about": "Close to the centre of Méribel for shops and restaurants, with hiking paths from the lane. Housekeeping is included at the end of the stay.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Garage",
+      "Parking space",
+      "Fitness room",
+      "Snooker",
+      "TV"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539853/even/properties/villa-des-allues/01.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539854/even/properties/villa-des-allues/02.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539854/even/properties/villa-des-allues/03.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539855/even/properties/villa-des-allues/04.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-10-09T09:57:36.535+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-rhododendron",
+    "slug": "villa-rhododendron",
+    "name": "Villa Rhododendron",
+    "location": "Méribel",
+    "guests": 8,
+    "bedrooms": 4,
+    "price_from": 12800,
+    "description": "A four-bedroom hideaway with a south terrace, outdoor kitchen and short drive to the Tueda nature reserve. Calm interiors and a small spa bath.",
+    "about": "Best for a couple of families or a group of friends who want quiet evenings and day trips into the Three Valleys.",
+    "features": [
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Sauna",
+      "TV",
+      "Wine cellar"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539856/even/properties/villa-rhododendron/01.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539857/even/properties/villa-rhododendron/02.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539858/even/properties/villa-rhododendron/03.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539858/even/properties/villa-rhododendron/04.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-10-09T09:57:39.695+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-cime-caron",
+    "slug": "villa-cime-caron",
+    "name": "Villa Cime Caron",
+    "location": "Val Thorens",
+    "guests": 10,
+    "bedrooms": 5,
+    "price_from": 15400,
+    "description": "High-altitude summer villa with huge sky, a heated outdoor pool and views towards Cime Caron. Five bedrooms, a cinema and a boot room that becomes a hiking store in summer.",
+    "about": "Val Thorens in summer is quiet and bright. Trails start from the village; the villa sits a short walk from the front de neige promenade.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Sauna",
+      "TV",
+      "Near slopes",
+      "Elevator"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539860/even/properties/villa-cime-caron/01.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539860/even/properties/villa-cime-caron/02.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539861/even/properties/villa-cime-caron/03.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539861/even/properties/villa-cime-caron/04.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-10-09T09:57:42.579+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-soleil",
+    "slug": "villa-soleil",
+    "name": "Villa Soleil",
+    "location": "Val Thorens",
+    "guests": 8,
+    "bedrooms": 4,
+    "price_from": 11900,
+    "description": "A sun-facing four-bedroom villa with a compact pool, terrace dining and easy parking. Designed for a relaxed alpine week with day trips to lakes and cols.",
+    "about": "Morning sun on the breakfast table, shade by midday. Concierge can arrange bikes, a chef and transfers from Moûtiers.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "TV",
+      "Centre"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539863/even/properties/villa-soleil/01.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539863/even/properties/villa-soleil/02.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539865/even/properties/villa-soleil/03.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539865/even/properties/villa-soleil/04.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-10-09T09:57:46.481+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-bellecote",
+    "slug": "villa-bellecote",
+    "name": "Villa Bellecôte",
+    "location": "Courchevel 1850",
+    "guests": 10,
+    "bedrooms": 5,
+    "price_from": 16200,
+    "description": "A five-bedroom villa near Bellecôte with a garden, outdoor dining and a quiet lane into the village. Light interiors, a wellness room and parking for two cars.",
+    "about": "Walk to cafés in minutes. The garden is fenced, and the ground floor has two bedrooms suited to families.",
+    "features": [
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Hammam",
+      "TV",
+      "Safe",
+      "Wellness area"
+    ],
+    "images": [
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539849/even/properties/villa-bellecote/01.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539850/even/properties/villa-bellecote/02.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539851/even/properties/villa-bellecote/03.jpg",
+      "https://res.cloudinary.com/ahi26wg0/image/upload/v1791539852/even/properties/villa-bellecote/04.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-10-09T09:57:32.857+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  }
+]

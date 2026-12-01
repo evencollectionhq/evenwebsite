@@ -1,0 +1,116 @@
+{
+  "source": {
+    "manual": "Manual de Marca Even BC.pdf (v1, 2026)",
+    "research": "INVESTIGACIÓN EVEN copia.pdf — Propuesta de branding",
+    "studio": "Miranda.studio"
+  },
+  "sections": [
+    {
+      "key": "about",
+      "title": "Who we are",
+      "en": [
+        "EVEN exists to offer tailor-made travel where excellence and exclusivity are the foundation of every experience. We design personalised itineraries for discerning clients who want not only to visit a destination, but to live it through every sense.",
+        "Each journey is a work of art, meticulously planned around the preferences and wishes of each client, so that every adventure — or every moment of rest — feels deeply personal.",
+        "We believe luxury is not only a destination but a feeling: being looked after with discretion and trust, knowing every detail has been taken care of. Our philosophy is built on long-term relationships, so our clients feel at home anywhere in the world."
+      ],
+      "es": "Even tiene un objetivo principal: ofrecer un servicio de viajes a medida, donde la excelencia y la exclusividad son el pilar de cada experiencia…"
+    },
+    {
+      "key": "tagline",
+      "title": "Your trusted travel advisor",
+      "en": ["Your trusted travel advisor, creating the luxury of feeling at home in any destination."],
+      "es": "Even: Tu asesor de viajes de confianza, creando el lujo de sentirte como en casa en cualquier destino."
+    },
+    {
+      "key": "properties",
+      "title": "What defines us",
+      "items": [
+        { "title": "Tailor-made journeys", "text": "Personalisation without limits is our promise. Every trip is designed from beginning to end around each client's needs, interests and lifestyle, so it feels as if it had been imagined exclusively for them." },
+        { "title": "Experience and knowledge", "text": "Our credibility comes from first-hand experience. Our founder has travelled to more than 35 countries; before we recommend a destination or an activity, we have lived it ourselves." },
+        { "title": "Trust and closeness", "text": "Trust and empathy are the basis of every relationship. A personal, dedicated service where clients feel heard and understood — a trusted travel advisor, not just a provider." }
+      ]
+    },
+    {
+      "key": "values",
+      "title": "Our values",
+      "items": [
+        { "title": "Authenticity and exclusivity", "text": "Journeys for clients who look beyond the conventional, with access to exclusive, deeply personal experiences you will not find in a guidebook." },
+        { "title": "A home away from home", "text": "Wherever the destination, every traveller should feel as comfortable and secure as at home — we look after every aspect, from planning to the journey back." },
+        { "title": "Respect and sustainability", "text": "True luxury is travelling responsibly: respecting local cultures, communities and the environment on every trip." }
+      ]
+    },
+    {
+      "key": "golden-circle",
+      "title": "Why, how and what",
+      "items": [
+        { "title": "Why", "text": "To go beyond conventional itineraries and create deeply authentic, exclusive, tailor-made journeys where every detail expresses trust and care." },
+        { "title": "How", "text": "Through first-hand knowledge, one trusted point of contact and meticulous planning from the first idea to the return home." },
+        { "title": "What", "text": "We design and deliver tailor-made luxury travel, with itineraries that reflect the unique wishes of each traveller." }
+      ]
+    },
+    {
+      "key": "promises",
+      "title": "Our promises",
+      "items": [
+        { "title": "", "text": "We design journeys that feel as personal as a home, wherever you are in the world." },
+        { "title": "", "text": "We create luxury experiences that don't just visit places — they connect with people, cultures and the essence of life." },
+        { "title": "", "text": "We build journeys, and relationships, with the same dedication: trust, empathy and excellence." },
+        { "title": "", "text": "In every detail of your journey with EVEN, you will feel the calm of knowing everything has been cared for by someone who truly understands you." }
+      ]
+    },
+    {
+      "key": "audience",
+      "title": "Who we travel with",
+      "en": ["Individuals, couples, families and groups of friends from mid-to-high income segments — mainly from the Middle East, the United States, Brazil and Europe. Seasoned travellers used to the highest standards, who value authenticity, discretion and genuine human connection, and prefer one trusted point of contact who understands their wishes."],
+      "internal": true
+    },
+    {
+      "key": "personality",
+      "title": "Brand personality",
+      "items": [
+        { "title": "Elegant", "text": "" }, { "title": "Luxury", "text": "" }, { "title": "Adventure", "text": "" },
+        { "title": "Homely", "text": "" }, { "title": "Community", "text": "" }, { "title": "Trust", "text": "" }, { "title": "Comfort", "text": "" }
+      ],
+      "internal": true
+    },
+    {
+      "key": "tone",
+      "title": "Tone of voice",
+      "en": ["Elegant, modern, professional, simple yet luxurious, neutral and serious."],
+      "internal": true
+    },
+    {
+      "key": "logo",
+      "title": "Logo",
+      "en": [
+        "The initial \"E\" carries the brand's accent: its vertical stroke becomes a bird with open wings in full flight — freedom to travel without limits, calm, and the urge to explore.",
+        "Primary logo: horizontal, for all materials. Secondary logo: vertical/circular version for compact spaces. Logomark: the bird symbol alone, for avatars, favicons, labels and seals.",
+        "Clear space is based on the height of the initial \"E\". Minimum sizes: 150 px (primary), 210 px (secondary), 10 px (logomark).",
+        "Never distort, recolour, rotate, rearrange, add effects to or remove parts of the logo. Use light versions on dark or vibrant backgrounds and the darker palette tones on light backgrounds, over clean, uncluttered photography."
+      ],
+      "internal": true
+    },
+    {
+      "key": "typography",
+      "title": "Typography",
+      "items": [
+        { "title": "Resita", "text": "Primary — serif headings: luxury, tradition, exclusivity and sophistication with a modern, minimal clarity." },
+        { "title": "Altone Medium", "text": "Secondary — sub-headings and accents." },
+        { "title": "Altone Regular", "text": "Secondary — body copy and longer, informative text." }
+      ],
+      "internal": true
+    },
+    {
+      "key": "graphic-elements",
+      "title": "Graphic elements",
+      "en": ["Six minimalist, timeless illustrations, each representing an ecosystem — tropical beach, Amazon rainforest, snowy mountain, desert, arctic tundra and coral reef — evoking the diversity of destinations EVEN offers. Repeated and varied, they form the brand pattern used for packaging, advertising backgrounds, social posts and merchandise."],
+      "internal": true
+    },
+    {
+      "key": "photography",
+      "title": "Photography",
+      "en": ["High-quality images with soft light and careful composition: natural landscapes, delicate foliage and organic textures mixed with subtle luxury details. Calm, serene and effortlessly elegant."],
+      "internal": true
+    }
+  ]
+}

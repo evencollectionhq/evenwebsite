@@ -1,0 +1,238 @@
+[
+  {
+    "id": "villa-des-cedres",
+    "slug": "villa-des-cedres",
+    "name": "Villa des Cèdres",
+    "location": "Courchevel 1850",
+    "guests": 12,
+    "bedrooms": 6,
+    "price_from": 18500,
+    "description": "A south-facing alpine villa with a heated pool, cedar terrace and views over the Courchevel valley. Six ensuite bedrooms, a chef’s kitchen and a cinema room make it ideal for a summer house party.",
+    "about": "Set above the village with afternoon sun on the terrace. Staff can be arranged for breakfast, housekeeping and a private chef. The pool is heated through the summer season.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Sauna",
+      "Garage",
+      "TV",
+      "Wine cellar"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-08-25T08:34:42.29+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-bellecote",
+    "slug": "villa-bellecote",
+    "name": "Villa Bellecôte",
+    "location": "Courchevel 1850",
+    "guests": 10,
+    "bedrooms": 5,
+    "price_from": 16200,
+    "description": "A five-bedroom villa near Bellecôte with a garden, outdoor dining and a quiet lane into the village. Light interiors, a wellness room and parking for two cars.",
+    "about": "Walk to cafés in minutes. The garden is fenced, and the ground floor has two bedrooms suited to families.",
+    "features": [
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Hammam",
+      "TV",
+      "Safe",
+      "Wellness area"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1400&q=80"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-08-25T08:34:42.29+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-des-allues",
+    "slug": "villa-des-allues",
+    "name": "Villa des Allues",
+    "location": "Méribel",
+    "guests": 14,
+    "bedrooms": 7,
+    "price_from": 19800,
+    "description": "A large Méribel villa for two families: seven bedrooms, a pool looking onto the valley, a games room and a long terrace for evening meals.",
+    "about": "Close to the centre of Méribel for shops and restaurants, with hiking paths from the lane. Housekeeping is included at the end of the stay.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Garage",
+      "Parking space",
+      "Fitness room",
+      "Snooker",
+      "TV"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600585154084-4e5fe7c39198?auto=format&fit=crop&w=1400&q=80"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-08-25T08:34:42.29+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-rhododendron",
+    "slug": "villa-rhododendron",
+    "name": "Villa Rhododendron",
+    "location": "Méribel",
+    "guests": 8,
+    "bedrooms": 4,
+    "price_from": 12800,
+    "description": "A four-bedroom hideaway with a south terrace, outdoor kitchen and short drive to the Tueda nature reserve. Calm interiors and a small spa bath.",
+    "about": "Best for a couple of families or a group of friends who want quiet evenings and day trips into the Three Valleys.",
+    "features": [
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Sauna",
+      "TV",
+      "Wine cellar"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-08-25T08:34:42.29+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-cime-caron",
+    "slug": "villa-cime-caron",
+    "name": "Villa Cime Caron",
+    "location": "Val Thorens",
+    "guests": 10,
+    "bedrooms": 5,
+    "price_from": 15400,
+    "description": "High-altitude summer villa with huge sky, a heated outdoor pool and views towards Cime Caron. Five bedrooms, a cinema and a boot room that becomes a hiking store in summer.",
+    "about": "Val Thorens in summer is quiet and bright. Trails start from the village; the villa sits a short walk from the front de neige promenade.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "Sauna",
+      "TV",
+      "Near slopes",
+      "Elevator"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-08-25T08:34:42.29+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "villa-soleil",
+    "slug": "villa-soleil",
+    "name": "Villa Soleil",
+    "location": "Val Thorens",
+    "guests": 8,
+    "bedrooms": 4,
+    "price_from": 11900,
+    "description": "A sun-facing four-bedroom villa with a compact pool, terrace dining and easy parking. Designed for a relaxed alpine week with day trips to lakes and cols.",
+    "about": "Morning sun on the breakfast table, shade by midday. Concierge can arrange bikes, a chef and transfers from Moûtiers.",
+    "features": [
+      "Swimming pool",
+      "Terrace",
+      "Wifi",
+      "Parking space",
+      "TV",
+      "Centre"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=80"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:34:40.737995+00:00",
+    "updated_at": "2026-08-25T08:34:42.29+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "asim",
+    "slug": "asim",
+    "name": "asim",
+    "location": "asdfsafsadf",
+    "guests": 10,
+    "bedrooms": 5,
+    "price_from": 12000,
+    "description": "asdfasdfdasfafdasdfasdf",
+    "about": null,
+    "features": [],
+    "images": [
+      "https://lewsyavdbjucxwrrcsqe.supabase.co/storage/v1/object/public/villa-images/villas/1787646935425-pexels-nappy-936137.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:35:39.50415+00:00",
+    "updated_at": "2026-08-25T08:35:41.052+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  },
+  {
+    "id": "elena",
+    "slug": "elena",
+    "name": "Elena",
+    "location": "courchevel",
+    "guests": 20,
+    "bedrooms": 3,
+    "price_from": 12000,
+    "description": "villa is very beautiful",
+    "about": null,
+    "features": [],
+    "images": [
+      "https://lewsyavdbjucxwrrcsqe.supabase.co/storage/v1/object/public/villa-images/villas/1787647377363-pexels-sonali-mehta-1514525371-31596394.jpg"
+    ],
+    "season": "summer",
+    "created_at": "2026-08-25T08:43:31.949631+00:00",
+    "updated_at": "2026-08-25T08:43:33.478+00:00",
+    "show_on_homepage": true,
+    "homepage_order": 0,
+    "services": []
+  }
+]
