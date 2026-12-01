@@ -45,13 +45,13 @@ const SOCIAL: { label: string; href: string; icon: ReactNode }[] = [
 const MEMBER_ACCESS: { label: string; value: string; href: string; icon: ReactNode }[] = [
   {
     label: "WhatsApp",
-    value: "+33 6 12 71 71 97",
+    value: "+33 6 00 00 00 00",
     href: "https://wa.me/33612717197",
     icon: <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />,
   },
   {
     label: "Private Email",
-    value: "membership@evencollection.com",
+    value: "member@evencollection.com",
     href: "mailto:membership@evencollection.com",
     icon: (
       <>
@@ -140,22 +140,17 @@ export default function ContactPage() {
         <section className="bg-[var(--color-bg-accent)] mt-16 lg:mt-20 px-8 lg:px-14 py-12 lg:py-16">
           <p className={`${label} mb-8 lg:mb-10`}>Member Access</p>
           <div className="flex flex-col gap-6 max-w-[560px]">
+            {/* Members-only: details are blurred and not clickable, per design. */}
             {MEMBER_ACCESS.map((m) => (
               <div key={m.label} className="flex items-center gap-5">
-                <span
-                  className="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-[var(--color-border)] text-[var(--color-text-primary)]"
-                  aria-hidden
-                >
-                  <Icon size={16}>{m.icon}</Icon>
-                </span>
-                <div className="min-w-0">
+                <span className="w-9 h-9 shrink-0 bg-[var(--color-border)]" aria-hidden />
+                <div className="min-w-0 blur-[5px] select-none pointer-events-none" aria-hidden>
                   <p className={`${label} mb-1`}>{m.label}</p>
-                  <a href={m.href} className={`${valueLink} break-words`}>
-                    {m.value}
-                  </a>
+                  <span className={`${valueLink} break-words`}>{m.value}</span>
                 </div>
               </div>
             ))}
+            <span className="sr-only">Member contact details are available to EVEN members.</span>
           </div>
           <div className="border-t border-[var(--color-border-strong)] mt-10 lg:mt-14 pt-8">
             <p className="text-[15px] lg:text-[16px] leading-[1.7] text-[var(--color-text-muted)]">
