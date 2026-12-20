@@ -18,6 +18,13 @@ export const ALL_DESTINATION_SLUGS = [
 /** Chalets: the four resorts above, from €20k / week. Apartments: every destination, from €20k / week. */
 export const MIN_WEEKLY_PRICE_EUR = 20000;
 
+/** Partner properties we don't list, by page slug. Bump the cache key in client.ts when editing. */
+const HIDDEN_SLUGS = new Set(["chalet-pow-pow"]);
+
+function isHidden(property: StayProperty): boolean {
+  return HIDDEN_SLUGS.has(property.slug);
+}
+
 export function parseWeeklyPrice(price: string): number | null {
   const match = String(price || "")
     .replace(/\u20ac/gi, "€")
@@ -57,10 +64,10 @@ export function isEligibleApiStay(property: StayProperty): boolean {
 }
 
 export function filterEligibleStays(properties: StayProperty[]): StayProperty[] {
-  return properties.filter(isEligibleApiStay);
+  return properties.filter((p) => !isHidden(p) && isEligibleApiStay(p));
 }
 
 /** Apartments: any destination, weekly price at or above MIN_WEEKLY_PRICE_EUR. */
 export function filterEligibleApartments(properties: StayProperty[]): StayProperty[] {
-  return properties.filter(meetsMinPrice);
+  return properties.filter((p) => !isHidden(p) && meetsMinPrice(p));
 }

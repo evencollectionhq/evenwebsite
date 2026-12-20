@@ -88,6 +88,6 @@ export const getCimalpesStays = unstable_cache(
       source,
     };
   },
-  ["cimalpes-stays-v9"],
+  ["cimalpes-stays-v10"],
   { revalidate: 3600, tags: ["cimalpes"] },
 );
