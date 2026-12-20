@@ -29,83 +29,43 @@ function decodeHtml(text: string): string {
   return out.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function absoluteImage(src: string): string {
-  if (!src) return "";
-  if (src.startsWith("http")) return src;
-  return `${BASE}${src.startsWith("/") ? src : `/${src}`}`;
-}
+/** Size the partner pages use. Their 2000px files take 3-12 s each, past the image optimizer's 7 s limit. */
+const PHOTO_WIDTH = 837;
 
-/** Prefer largest cache size; keep unique photo filenames. */
+/**
+ * Photos in the order the page shows them. Files are "bien_<id>_<name>" since the partner's
+ * late-2026 redesign ("photos_bien_<id>_<name>" before that).
+ */
 export function extractGallery(html: string): string[] {
-  const matches = [...html.matchAll(/\/cache\/photos\/(\d+)\/(photos_bien_[^"'>\s]+?\.(?:webp|jpg|jpeg|png))/gi)];
-  const best = new Map<string, { size: number; path: string }>();
-
-  for (const m of matches) {
-    const size = Number(m[1]);
-    const file = m[2];
+  const files = [...html.matchAll(/\/cache\/photos\/\d+\/((?:photos_)?bien_[^"'>\s]+?\.(?:webp|jpg|jpeg|png))/gi)]
+    .map((m) => m[1])
     // Skip floor plans
-    if (/_etage_|_plan\./i.test(file)) continue;
-    const prev = best.get(file);
-    if (!prev || size > prev.size) {
-      best.set(file, { size, path: `/cache/photos/${size}/${file}` });
-    }
+    .filter((file) => !/_etage_|_plan\./i.test(file));
+  return [...new Set(files)].map((file) => `${BASE}/cache/photos/${PHOTO_WIDTH}/${file}`);
+}
+
+/** Short intro plus the paragraphs of the "Read more" popup. */
+function extractOverview(html: string): string {
+  const intro = html.match(/<p id="truncate-description-bien">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  const popup = html.match(/<div class="modpopup[^"]*" id="description-bien">[\s\S]*?<div class="rows col1x">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  return [intro, ...[...popup.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => m[1])]
+    .map(decodeHtml)
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+/** Equipment popup, minus the groups that aren't selling points (towel dryers, pet rules, cots). */
+function extractFeatures(html: string): string[] {
+  const start = html.indexOf('<div id="modal-equipements"');
+  if (start < 0) return [];
+  const out: string[] = [];
+  for (const group of html.slice(start).split('<div class="equipements">').slice(1)) {
+    const title = decodeHtml(group.match(/<p class="h3-popup">([\s\S]*?)<\/p>/)?.[1] ?? "");
+    if (/^(bathroom|other|on request)$/i.test(title)) continue;
+    const list = group.slice(0, group.indexOf("</ul>"));
+    for (const m of list.matchAll(/class="infosservice">([\s\S]*?)<\/span>/g)) out.push(decodeHtml(m[1]));
   }
-
-  // Stable order: prefer numeric suffix order when possible
-  const entries = [...best.values()].sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
-  const urls = entries.map((e) => absoluteImage(e.path));
-  return [...new Set(urls)];
-}
-
-function extractProductDetail(html: string): Record<string, string> {
-  const blockMatch = html.match(/'productDetail'\s*:\s*\[\s*\{([\s\S]*?)\}\s*\]/);
-  if (!blockMatch) return {};
-
-  const block = blockMatch[1];
-  const out: Record<string, string> = {};
-  const re = /'([a-zA-Z0-9_]+)'\s*:\s*'((?:\\'|[^'])*)'/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(block))) {
-    out[m[1]] = m[2].replace(/\\'/g, "'").trim();
-  }
-  return out;
-}
-
-function extractLdDescription(html: string): string {
-  const ldMatch = html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
-  if (!ldMatch) return "";
-  try {
-    // description may contain raw HTML entities; extract field loosely
-    const descMatch = ldMatch[1].match(/"description"\s*:\s*"([\s\S]*?)"\s*,\s*"/);
-    if (descMatch) {
-      const raw = descMatch[1]
-        .replace(/\\"/g, '"')
-        .replace(/\\n/g, " ")
-        .replace(/\\\//g, "/");
-      return decodeHtml(raw);
-    }
-  } catch {
-    /* ignore */
-  }
-  return "";
-}
-
-function extractMetaDescription(html: string): string {
-  const m = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
-  return m ? decodeHtml(m[1]) : "";
-}
-
-function splitFeatures(raw: string): string[] {
-  return raw
-    .split(",")
-    .map((s) => decodeHtml(s).replace(/\s+/g, " ").trim())
-    .filter((s) => s.length > 1 && s.length < 80);
-}
-
-function formatPriceFromAmount(amount: string): string {
-  const n = Number(amount.replace(/\s/g, ""));
-  if (!Number.isFinite(n) || n <= 0) return "";
-  return `From €${n.toLocaleString("en-US")} / week`;
+  return [...new Set(out.filter(Boolean))];
 }
 
 /** Listings are catalogued under /fr/; each page links its English version via hreflang. */
@@ -122,101 +82,68 @@ async function fetchEnglishPage(frenchHtml: string): Promise<string | null> {
     });
     if (!response.ok) return null;
     const html = await response.text();
-    return /'productDetail'/.test(html) ? html : null;
+    return html.includes('id="truncate-description-bien"') ? html : null;
   } catch {
     return null;
   }
 }
 
+/** Throws when the page can't be read, so a temporary failure is never cached as a one-photo listing. */
 async function enrichStayFromCimalpesPageUncached(
   property: StayProperty,
+  url: string,
 ): Promise<StayProperty> {
-  if (!property.cimalpesUrl) return property;
+  const response = await fetch(url, {
+    next: { revalidate: 3600 },
+    headers: {
+      Accept: "text/html",
+      "User-Agent": "EVEN-Website/1.0",
+    },
+  });
+  if (!response.ok) throw new Error(`partner page ${response.status}`);
 
-  try {
-    const response = await fetch(property.cimalpesUrl, {
-      next: { revalidate: 3600 },
-      headers: {
-        Accept: "text/html",
-        "User-Agent": "EVEN-Website/1.0",
-      },
-    });
-    if (!response.ok) return property;
+  const frenchHtml = await response.text();
+  const html = (await fetchEnglishPage(frenchHtml)) ?? frenchHtml;
+  const gallery = extractGallery(html);
+  if (!gallery.length) throw new Error("no photos found on partner page (layout changed?)");
 
-    const frenchHtml = await response.text();
-    const html = (await fetchEnglishPage(frenchHtml)) ?? frenchHtml;
-    const gallery = extractGallery(html);
-    const detail = extractProductDetail(html);
-    const overview = (
-      extractLdDescription(html) ||
-      extractMetaDescription(html) ||
-      property.overview
-    ).replace(/cimalpes/gi, "EVEN");
-    const coords = html.match(/initcarte\(\s*'(-?[\d.]+)'\s*,\s*'(-?[\d.]+)'/);
+  const features = extractFeatures(html);
+  const overview = extractOverview(html).replace(/cimalpes/gi, "EVEN");
+  const coords = html.match(/initcarte\(\s*'(-?[\d.]+)'\s*,\s*'(-?[\d.]+)'/);
+  const town = decodeHtml(html.match(/<div id="title-map">[\s\S]*?<p class="line">([\s\S]*?)<\/p>/)?.[1] ?? "");
+  const location = town ? `${town}, France` : property.location;
+  const bathrooms = Number(html.match(/<div id="title-chambre">[\s\S]*?(\d+)\s*(?:Bathrooms?|Salles? de bains?)/i)?.[1]);
 
-    const features = detail.caracteristiques
-      ? splitFeatures(detail.caracteristiques)
-      : property.keyFeatures;
-
-    const surface = Number(detail.surface) || property.size;
-    const bedrooms = Number(detail.chambres) || property.bedrooms;
-    const adults = Number(detail.adultes) || 0;
-    const enfants = Number(detail.enfants) || 0;
-    const guests =
-      adults + enfants > 0 ? adults + enfants : property.guests;
-    const priceFromDetail = detail.price ? formatPriceFromAmount(detail.price) : "";
-    const location =
-      detail.localisation
-        ? `${detail.localisation}${detail.emplacement ? ` - ${detail.emplacement}` : ""}, France`
-        : property.location;
-
-    const image = gallery[0] || property.image;
-    const uniqueGallery =
-      gallery.length > 0
-        ? gallery
-        : [...new Set(property.gallery.filter(Boolean))];
-
-    return {
-      ...property,
-      location,
-      locationLine: location,
-      mapLabel: detail.localisation || property.mapLabel,
-      lat: coords ? Number(coords[1]) : undefined,
-      lng: coords ? Number(coords[2]) : undefined,
-      price: priceFromDetail || property.price,
-      guests,
-      bedrooms,
-      bathrooms: Math.max(1, Math.ceil(bedrooms / 2)),
-      size: surface,
-      image,
-      gallery: uniqueGallery.length ? uniqueGallery : [image],
-      overview,
-      keyFeatures: features.length ? features : property.keyFeatures,
-      availability: [
-        {
-          range: "Weekly rental",
-          price: priceFromDetail || property.price,
-          status: "On request",
-        },
-        ...property.availability.filter(
-          (a) => a.range !== "On request" && a.range !== "Weekly rental",
-        ),
-      ].slice(0, 6),
-      externalId: detail.id || property.externalId,
-    };
-  } catch {
-    return property;
-  }
+  return {
+    ...property,
+    location,
+    locationLine: location,
+    mapLabel: town.split(" - ")[0] || property.mapLabel,
+    lat: coords ? Number(coords[1]) : undefined,
+    lng: coords ? Number(coords[2]) : undefined,
+    bathrooms: bathrooms || property.bathrooms,
+    image: gallery[0],
+    gallery,
+    overview: overview || property.overview,
+    keyFeatures: features.length ? features : property.keyFeatures,
+    availability: [{ range: "Weekly rental", price: property.price, status: "On request" }],
+  };
 }
 
 export async function enrichStayFromCimalpesPage(
   property: StayProperty,
 ): Promise<StayProperty> {
-  if (!property.cimalpesUrl) return property;
+  const url = property.cimalpesUrl;
+  if (!url) return property;
   const key = property.externalId || property.slug;
-  return unstable_cache(
-    () => enrichStayFromCimalpesPageUncached(property),
-    [`cimalpes-detail-v4-${key}`],
-    { revalidate: 3600 },
-  )();
+  try {
+    return await unstable_cache(
+      () => enrichStayFromCimalpesPageUncached(property, url),
+      [`cimalpes-detail-v6-${key}`],
+      { revalidate: 3600 },
+    )();
+  } catch (err) {
+    console.error(`[cimalpes] ${property.slug}: showing listing data only —`, err instanceof Error ? err.message : err);
+    return property;
+  }
 }
