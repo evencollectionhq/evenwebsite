@@ -39,7 +39,12 @@ function Credit({ img }: { img: MagazineImage }) {
   return (
     <figcaption className="mt-3 text-[11px] tracking-[0.06em] text-[var(--color-text-muted)]">
       {img.creditUrl ? (
-        <a href={img.creditUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+        <a
+          href={img.creditUrl}
+          target="_blank"
+          rel="noopener"
+          className="underline decoration-[var(--color-text-muted)]/50 underline-offset-2 transition-colors hover:text-[var(--color-text-primary)] hover:decoration-current"
+        >
           {img.credit}
         </a>
       ) : (

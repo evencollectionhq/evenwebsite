@@ -296,7 +296,8 @@
         "alt": "Ski lift station on a snowy mountain ridge overlooking the surrounding peaks in Courchevel",
         "width": 1920,
         "height": 1080,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "heading",
@@ -422,7 +423,8 @@
         "alt": "Guests celebrating with champagne and a Brazilian flag on a sunny mountain terrace",
         "width": 1920,
         "height": 1281,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "heading",
@@ -794,7 +796,8 @@
         "alt": "Helicopter parked on a marked landing pad at Courchevel altiport, with snowy mountains behind it",
         "width": 1920,
         "height": 1281,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "heading",
@@ -985,7 +988,8 @@
         "alt": "Two skiers on a sunny piste in Courchevel, with snow-covered peaks in the background",
         "width": 1920,
         "height": 2878,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "heading",
@@ -1126,7 +1130,8 @@
         "alt": "Guests in winter clothing beside drinks on the outdoor terrace at Baïes in Courchevel",
         "width": 1920,
         "height": 2878,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "heading",
@@ -1811,7 +1816,8 @@
         "alt": "Two skiers paused on a snowy slope overlooking steep mountain faces in Courchevel",
         "width": 1920,
         "height": 1281,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "heading",
@@ -2122,7 +2128,8 @@
       "alt": "Two adults and two children standing together on skis in Courchevel, with snowy peaks behind them",
       "width": 1920,
       "height": 1281,
-      "credit": "Photo by Courchevel Media"
+      "credit": "Photo by Courchevel Media",
+      "creditUrl": "https://www.courchevelmedia.com"
     },
     "body": [
       {
@@ -2172,7 +2179,8 @@
         "alt": "Children skiing ahead of adults on a wide piste in Courchevel",
         "width": 1920,
         "height": 2878,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "link",
@@ -2418,7 +2426,8 @@
         "alt": "Singer holding a microphone beside outdoor dining tables at Bagatelle in Courchevel",
         "width": 1920,
         "height": 2878,
-        "credit": "Photo by Courchevel Media"
+        "credit": "Photo by Courchevel Media",
+        "creditUrl": "https://www.courchevelmedia.com"
       },
       {
         "type": "heading",
