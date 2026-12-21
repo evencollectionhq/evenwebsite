@@ -4,7 +4,7 @@ import { DsLoader, EvenComponent } from "@/components/ds/DsLoader";
 import { NavigationBridge } from "@/components/providers/NavigationBridge";
 import { ShellChrome } from "@/components/providers/ShellChrome";
 import { WhatsAppButton } from "@/components/providers/WhatsAppButton";
-import { VillasComingSoon } from "@/components/providers/VillasComingSoon";
+import { ComingSoon } from "@/components/providers/ComingSoon";
 import type { ModelsBySeason } from "@/lib/ownTransfers";
 import type { HotelsBySeason } from "@/lib/ownHotels";
 import type { RestaurantsBySeason } from "@/lib/ownRestaurants";
@@ -34,7 +34,7 @@ export function SiteShell({
         <EvenComponent name="Footer" fallback={null} />
       </ShellChrome>
       <WhatsAppButton />
-      <VillasComingSoon />
+      <ComingSoon />
     </DsLoader>
   );
 }
