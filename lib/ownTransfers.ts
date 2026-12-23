@@ -124,9 +124,39 @@ function withJetPhotoFirst(models: ModelsBySeason): ModelsBySeason {
   return models;
 }
 
+/**
+ * The client's winter-only photos (uploaded by scripts/fix-winter-transfer-photos.mjs). Kept in code
+ * so winter pages show them whichever database the site reads. "replace": the other photos are
+ * summer scenery; "lead": the winter photo goes first, the rest are season-neutral.
+ */
+const CLD = "https://res.cloudinary.com/ahi26wg0/image/upload";
+const WINTER_PHOTOS: Record<string, { mode: "replace" | "lead"; images: string[] }> = {
+  "Airbus H125": { mode: "replace", images: [`${CLD}/v1797890437/even/transfers/winter/helicopter/airbus-h125/01.webp`] },
+  "Airbus H130": { mode: "replace", images: [`${CLD}/v1797890439/even/transfers/winter/helicopter/airbus-h130/01.webp`] },
+  "Airbus AS355": { mode: "replace", images: [`${CLD}/v1797890440/even/transfers/winter/helicopter/airbus-as355/01.webp`] },
+  "Airbus EC135": { mode: "replace", images: [`${CLD}/v1797890441/even/transfers/winter/helicopter/airbus-ec135/01.webp`] },
+  "Bell 429": { mode: "replace", images: [`${CLD}/v1797890448/even/transfers/winter/helicopter/bell-429/01.png`] },
+  "Mercedes G Class": { mode: "lead", images: [`${CLD}/v1797890451/even/transfers/winter/car/mercedes-g-class/01.jpg`] },
+  "Mercedes V Class Luxe": { mode: "lead", images: [`${CLD}/v1797890452/even/transfers/winter/car/mercedes-v-class-luxe/01.jpg`] },
+};
+
+function withWinterPhotos(models: ModelsBySeason): ModelsBySeason {
+  for (const type of ["car", "helicopter", "jet"] as const) {
+    models.winter[type] = models.winter[type].map((model) => {
+      const fix = WINTER_PHOTOS[model.name];
+      if (!fix) return model;
+      const winter = fix.images.map((u) => cldResize(u, 1200));
+      const isWinter = (u: string) => u.includes("/transfers/winter/");
+      const images = fix.mode === "replace" ? winter : [...winter, ...model.images.filter((u) => !isWinter(u))];
+      return { ...model, image: images[0], images };
+    });
+  }
+  return models;
+}
+
 /** Published transfer fleets grouped like MODELS_BY_SEASON. Never throws. */
 export async function getTransferModels(): Promise<ModelsBySeason> {
-  return withJetPhotoFirst(await loadTransferModels());
+  return withWinterPhotos(withJetPhotoFirst(await loadTransferModels()));
 }
 
 async function loadTransferModels(): Promise<ModelsBySeason> {
