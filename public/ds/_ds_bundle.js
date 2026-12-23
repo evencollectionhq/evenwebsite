@@ -21042,7 +21042,7 @@ var Even = (() => {
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Gallery2, { images: item.gallery, title: item.title, galleryRef }),
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Block3, { label: `About this ${kindSingular(kind).toLowerCase()}`, children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "text-[15px] leading-[1.85] text-foreground/85 max-w-2xl font-normal", children: item.overview }) }),
-            kind !== "events" && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Block3, { label: "What this place offers", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-3", children: item.offers.map((s) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "flex items-center gap-3 text-[13px] text-foreground/85", children: [
+            kind !== "events" && item.offers?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Block3, { label: "Highlights", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-3", children: item.offers.map((s) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "flex items-center gap-3 text-[13px] text-foreground/85", children: [
               /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "", style: { width: "4px", height: "4px", borderRadius: "50%", background: "var(--color-text-muted)", flex: "0 0 auto" } }),
               s
             ] }, s)) }) }),

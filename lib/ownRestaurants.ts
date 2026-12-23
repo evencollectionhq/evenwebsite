@@ -54,6 +54,9 @@ function rowToItem(row: RestaurantRow): RestaurantItem {
   const gallery = (row.gallery || []).map((g) => resize(g, 1400));
   const image = resize(row.image || gallery[0] || "", 900);
   const features = row.features || [];
+  const openingTimes = row.opening_times || [];
+  // "Highlights" on the restaurant page: every filter value (features, then opening times).
+  const offers = [...new Set([...features, ...openingTimes].map((s) => s.trim()).filter(Boolean))];
   return {
     slug: row.slug,
     kind: "restaurants",
@@ -63,10 +66,10 @@ function rowToItem(row: RestaurantRow): RestaurantItem {
     location: row.location || "",
     locationLine: row.location_line || row.location || "",
     cuisine: row.cuisine || "",
-    openingTimes: row.opening_times || [],
+    openingTimes,
     features,
     overview: row.overview || "",
-    offers: features.slice(0, 6),
+    offers,
     image,
     gallery: gallery.length ? gallery : [image],
     faqs: RESTAURANT_FAQ,
