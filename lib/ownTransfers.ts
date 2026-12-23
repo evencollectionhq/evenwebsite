@@ -167,7 +167,7 @@ async function loadTransferModels(): Promise<ModelsBySeason> {
 
   try {
     const res = await fetch(
-      `${url}/rest/v1/transfers?select=*&published=eq.true&order=sort_order.asc`,
+      `${url}/rest/v1/transfers?select=*&published=eq.true&order=sort_order.asc,id.asc`,
       {
         headers: { apikey: key, Authorization: `Bearer ${key}` },
         next: { revalidate: 3600, tags: [OWN_TRANSFERS_TAG] },

@@ -91,7 +91,7 @@ export async function getRestaurantsBySeason(): Promise<RestaurantsBySeason> {
   if (!url || !key) return fallback;
 
   try {
-    const res = await fetch(`${url}/rest/v1/restaurants?select=*&published=eq.true&order=sort_order.asc`, {
+    const res = await fetch(`${url}/rest/v1/restaurants?select=*&published=eq.true&order=sort_order.asc,id.asc`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       next: { revalidate: 3600, tags: [OWN_RESTAURANTS_TAG] },
     });
