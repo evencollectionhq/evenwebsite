@@ -55,8 +55,8 @@ function rowToItem(row: RestaurantRow): RestaurantItem {
   const image = resize(row.image || gallery[0] || "", 900);
   const features = row.features || [];
   const openingTimes = row.opening_times || [];
-  // "Highlights" on the restaurant page: every filter value (features, then opening times).
-  const offers = [...new Set([...features, ...openingTimes].map((s) => s.trim()).filter(Boolean))];
+  // "Highlights" on the restaurant page; opening times have their own section.
+  const offers = [...new Set(features.map((s) => s.trim()).filter(Boolean))];
   return {
     slug: row.slug,
     kind: "restaurants",

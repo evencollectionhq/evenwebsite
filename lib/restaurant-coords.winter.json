@@ -1,0 +1,314 @@
+{
+ "cap-horn": {
+  "lat": 45.39716,
+  "lng": 6.63346
+ },
+ "baies-by-mangeoire": {
+  "lat": 45.40105,
+  "lng": 6.62966
+ },
+ "chalet-de-pierres": {
+  "lat": 45.40886,
+  "lng": 6.6294
+ },
+ "la-table-des-airelles": {
+  "lat": 45.41,
+  "lng": 6.63411
+ },
+ "la-terrasse-de-cheval-blanc": {
+  "lat": 45.4095,
+  "lng": 6.63363
+ },
+ "la-casserole": {
+  "lat": 45.40084,
+  "lng": 6.65388
+ },
+ "beefbar-meribel": {
+  "lat": 45.39539,
+  "lng": 6.57367
+ },
+ "le-clos-bernard": {
+  "lat": 45.41133,
+  "lng": 6.58218
+ },
+ "chalet-de-la-marine": {
+  "lat": 45.28961,
+  "lng": 6.58936
+ },
+ "la-cendree": {
+  "lat": 45.41567,
+  "lng": 6.63526
+ },
+ "sumosan": {
+  "lat": 45.41506,
+  "lng": 6.63727
+ },
+ "le-1947": {
+  "lat": 45.44088,
+  "lng": 6.63661
+ },
+ "le-palladio": {
+  "lat": 45.41,
+  "lng": 6.63411
+ },
+ "le-coin-savoyard": {
+  "lat": 45.41,
+  "lng": 6.63411
+ },
+ "base-kamp-by-ainata": {
+  "lat": 45.40267,
+  "lng": 6.63796
+ },
+ "l-altitude": {
+  "lat": 45.40267,
+  "lng": 6.63796
+ },
+ "sarkara": {
+  "lat": 45.41221,
+  "lng": 6.63897
+ },
+ "la-soucoupe": {
+  "lat": 45.41044,
+  "lng": 6.6165
+ },
+ "django-piano-bar": {
+  "lat": 45.41597,
+  "lng": 6.63241
+ },
+ "la-fromagerie": {
+  "lat": 45.41539,
+  "lng": 6.63652
+ },
+ "grill-chadafo": {
+  "lat": 46.49802,
+  "lng": 9.84025
+ },
+ "langosteria-st-moritz": {
+  "lat": 46.49958,
+  "lng": 9.82834
+ },
+ "pizzeria-heuboden": {
+  "lat": 46.49802,
+  "lng": 9.84025
+ },
+ "carigiet-fondue-stubli": {
+  "lat": 46.49802,
+  "lng": 9.84025
+ },
+ "king-s-social-house": {
+  "lat": 46.49725,
+  "lng": 9.84076
+ },
+ "billionaire-st-moritz": {
+  "lat": 46.49731,
+  "lng": 9.83939
+ },
+ "la-coupole-matsuhisa": {
+  "lat": 46.49729,
+  "lng": 9.84003
+ },
+ "kulm-country-club-by-mauro-colagreco": {
+  "lat": 46.49909,
+  "lng": 9.84175
+ },
+ "sunny-bar-grill-kulm-hotel": {
+  "lat": 46.49909,
+  "lng": 9.84175
+ },
+ "da-vittorio-st-moritz": {
+  "lat": 46.49985,
+  "lng": 9.84687
+ },
+ "talvo-by-dalsass": {
+  "lat": 46.47846,
+  "lng": 9.81179
+ },
+ "beefbar-st-moritz": {
+  "lat": 46.49871,
+  "lng": 9.84599
+ },
+ "alpina-hutte": {
+  "lat": 46.50853,
+  "lng": 9.81422
+ },
+ "suvretta-stube-sun-terrace": {
+  "lat": 46.48486,
+  "lng": 9.81982
+ },
+ "bob-restaurant": {
+  "lat": 46.49909,
+  "lng": 9.84175
+ },
+ "bergrestaurant-trutz": {
+  "lat": 46.50694,
+  "lng": 9.81204
+ },
+ "veltlinerkeller": {
+  "lat": 46.48931,
+  "lng": 9.8348
+ },
+ "restaurant-engiadina": {
+  "lat": 46.49792,
+  "lng": 9.8492
+ },
+ "restaurant-hotel-olden": {
+  "lat": 46.47358,
+  "lng": 7.28648
+ },
+ "megu": {
+  "lat": 46.47624,
+  "lng": 7.28864
+ },
+ "monti": {
+  "lat": 46.47616,
+  "lng": 7.28849
+ },
+ "swiss-stubli": {
+  "lat": 46.47616,
+  "lng": 7.28849
+ },
+ "gildo-s-ristorante": {
+  "lat": 46.47334,
+  "lng": 7.28984
+ },
+ "le-grill": {
+  "lat": 46.4732,
+  "lng": 7.29004
+ },
+ "le-grand-la-terrasse": {
+  "lat": 46.47323,
+  "lng": 7.28968
+ },
+ "la-bagatelle": {
+  "lat": 46.47842,
+  "lng": 7.2903
+ },
+ "rialto-bistro-bar": {
+  "lat": 46.47358,
+  "lng": 7.28648
+ },
+ "restaurant-rossli-feutersoey": {
+  "lat": 46.41541,
+  "lng": 7.27091
+ },
+ "the-mansard-restaurant": {
+  "lat": 46.47636,
+  "lng": 7.28372
+ },
+ "restaurant-muli": {
+  "lat": 46.47164,
+  "lng": 7.28519
+ },
+ "le-petit-chalet": {
+  "lat": 46.47796,
+  "lng": 7.28343
+ },
+ "the-sushi-bar": {
+  "lat": 46.47796,
+  "lng": 7.28343
+ },
+ "leonard-s-terrace": {
+  "lat": 46.47796,
+  "lng": 7.28343
+ },
+ "mango-restaurant-gstaad": {
+  "lat": 46.47552,
+  "lng": 7.28559
+ },
+ "la-folie-douce-val-d-isere": {
+  "lat": 45.45684,
+  "lng": 6.94373
+ },
+ "la-grande-ourse": {
+  "lat": 45.44749,
+  "lng": 6.9804
+ },
+ "la-table-de-l-ours": {
+  "lat": 45.4476,
+  "lng": 6.9743
+ },
+ "la-peau-de-vache": {
+  "lat": 45.4453,
+  "lng": 6.96413
+ },
+ "la-baraque": {
+  "lat": 45.45097,
+  "lng": 6.97639
+ },
+ "matsuhisa": {
+  "lat": 45.44743,
+  "lng": 6.9798
+ },
+ "l-aiglon": {
+  "lat": 45.44929,
+  "lng": 6.97469
+ },
+ "le-bottleneck": {
+  "lat": 45.44855,
+  "lng": 6.98168
+ },
+ "le-blizzard": {
+  "lat": 45.449,
+  "lng": 6.97903
+ },
+ "la-mourra": {
+  "lat": 45.44675,
+  "lng": 6.98472
+ },
+ "le-refuge-de-solaise": {
+  "lat": 45.43466,
+  "lng": 6.99272
+ },
+ "bagatelle": {
+  "lat": 45.40601,
+  "lng": 6.61428
+ },
+ "nama": {
+  "lat": 45.41515,
+  "lng": 6.63374
+ },
+ "l-aventure": {
+  "lat": 45.41515,
+  "lng": 6.63374
+ },
+ "la-bouitte": {
+  "lat": 45.41515,
+  "lng": 6.63374
+ },
+ "white-marmot": {
+  "lat": 46.50756,
+  "lng": 9.81893
+ },
+ "inalto-alfio-ghezzi-dolomites": {
+  "lat": 46.36754,
+  "lng": 11.79359
+ },
+ "chasellas": {
+  "lat": 46.48414,
+  "lng": 9.8195
+ },
+ "wasserngrat": {
+  "lat": 46.46335,
+  "lng": 7.31775
+ },
+ "l-atelier-d-edmond": {
+  "lat": 45.45071,
+  "lng": 7.01073
+ },
+ "palladio": {
+  "lat": 45.44743,
+  "lng": 6.9798
+ },
+ "la-folie-douce-val-thorens": {
+  "lat": 45.30492,
+  "lng": 6.58807
+ },
+ "patrizier-stuben": {
+  "lat": 46.49802,
+  "lng": 9.84025
+ },
+ "la-fromagerie-gstaad-palace": {
+  "lat": 46.47323,
+  "lng": 7.28968
+ }
+}

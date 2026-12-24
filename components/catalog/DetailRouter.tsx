@@ -2,6 +2,11 @@
 
 import { EvenComponent } from "@/components/ds/DsLoader";
 import { LivePropertyDetail } from "@/components/catalog/LivePropertyDetail";
+import { SkiMap } from "@/components/catalog/SkiMap";
+import WINTER_RESTAURANT_COORDS_JSON from "@/lib/restaurant-coords.winter.json";
+
+/** Restaurant pin positions (OpenStreetMap lookup), keyed by slug. */
+const WINTER_RESTAURANT_COORDS = WINTER_RESTAURANT_COORDS_JSON as Record<string, { lat: number; lng: number }>;
 import type { StayProperty } from "@/lib/cimalpes/types";
 
 type Season = "winter" | "summer";
@@ -39,8 +44,16 @@ export function DetailRouter({
     return <EvenComponent name="HotelDetail" season={season} slug={a} />;
   }
   if (kind === "experience" && a && b) {
+    // Winter restaurants get the same ski map as chalets; everything else keeps Google Maps.
+    const spot = season === "winter" && a === "restaurants" ? WINTER_RESTAURANT_COORDS[b] : undefined;
     return (
-      <EvenComponent name="ExperienceDetail" season={season} kind={a} slug={b} />
+      <EvenComponent
+        name="ExperienceDetail"
+        season={season}
+        kind={a}
+        slug={b}
+        renderMap={spot ? (item: { title: string }) => <SkiMap lat={spot.lat} lng={spot.lng} label={item.title} /> : undefined}
+      />
     );
   }
   if (kind === "move" && a) {
