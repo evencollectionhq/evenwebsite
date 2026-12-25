@@ -33,4 +33,6 @@ export type StayProperty = {
   cimalpesUrl?: string;
   /** "Prix sur demande" listings that Cimalpes ranks above its most expensive priced ones. */
   premiumOnRequest?: boolean;
+  /** Listed whatever its price (owners EVEN works with directly). */
+  alwaysListed?: boolean;
 };

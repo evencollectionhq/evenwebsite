@@ -75,7 +75,7 @@ export const getCimalpesStays = unstable_cache(
 
     const unfilteredCount = chalets.length + apartments.length;
     const filteredChalets = filterEligibleStays(chalets);
-    // Apartments: every destination, €20k+ / week (client request 2026-10-09).
+    // Apartments: every destination, €10k+ / week (client request 2026-12-26).
     const filteredApartments = filterEligibleApartments(apartments);
 
     return {
@@ -88,6 +88,6 @@ export const getCimalpesStays = unstable_cache(
       source,
     };
   },
-  ["cimalpes-stays-v10"],
+  ["cimalpes-stays-v12"],
   { revalidate: 3600, tags: ["cimalpes"] },
 );

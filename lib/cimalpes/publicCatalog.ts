@@ -1,5 +1,5 @@
 import { CHALET_FAQS } from "@/lib/stayFaqs";
-import { ALL_DESTINATION_SLUGS, ALLOWED_RESORT_SLUGS, MIN_WEEKLY_PRICE_EUR, parseWeeklyPrice } from "./catalogFilters";
+import { ALL_DESTINATION_SLUGS, ALLOWED_RESORT_SLUGS, MIN_APARTMENT_WEEKLY_PRICE_EUR, MIN_WEEKLY_PRICE_EUR, parseWeeklyPrice } from "./catalogFilters";
 import type { StayProperty } from "./types";
 
 const BASE = "https://cimalpes.com";
@@ -182,7 +182,7 @@ async function fetchListing(path: string): Promise<string> {
  */
 async function fetchPremiumFromSearch(type: "chalet" | "appartement", category: "chalets" | "apartments") {
   const out: StayProperty[] = [];
-  for (let page = 1; page <= 10; page++) {
+  for (let page = 1; page <= 20; page++) {
     const html = await fetchListing(
       `/fr/recherche-location/?tri=${encodeURIComponent("Prix décroissant")}&nbrVoyageurs=0&type_bien[]=${type}&page_nb=${page}`,
     );
@@ -193,9 +193,59 @@ async function fetchPremiumFromSearch(type: "chalet" | "appartement", category: 
       out.push(item);
     }
     const prices = items.map((i) => parseWeeklyPrice(i.price)).filter((n): n is number => n !== null);
-    if (prices.length && Math.min(...prices) < MIN_WEEKLY_PRICE_EUR) break;
+    const min = category === "apartments" ? MIN_APARTMENT_WEEKLY_PRICE_EUR : MIN_WEEKLY_PRICE_EUR;
+    if (prices.length && Math.min(...prices) < min) break;
   }
   return out;
+}
+
+/**
+ * Partner listings we always show, read from their own pages. They're "Price on request", so the
+ * listing scrape (weekly prices only) never finds them. EVEN also deals with these owners directly.
+ */
+export const DIRECT_LISTINGS: { path: string; category: "chalets" | "apartments" }[] = [
+  { path: "/en/rental-courchevel/appartement-penthouse-n3/", category: "apartments" },
+  { path: "/en/rental-courchevel/appartement-the-suite/", category: "apartments" },
+  { path: "/en/rental-courchevel/appartement-the-residence/", category: "apartments" },
+];
+
+async function fetchDirectListing(entry: (typeof DIRECT_LISTINGS)[number]): Promise<StayProperty | null> {
+  const html = await fetchListing(entry.path);
+  const heading = html.match(/<h1[^>]*>\s*([^<]+?)\s*(?:<|$)/)?.[1] ?? "";
+  const name = decodeHtml(heading.replace(/\s+-\s+Rental in .*$/i, "")).replace(/^Apartment\b/i, "Appartement");
+  if (!name) return null;
+  const slug = slugFromHref(entry.path);
+  const town = decodeHtml(html.match(/<div id="title-map">[\s\S]*?<p class="line">([\s\S]*?)<\/p>/)?.[1] ?? "");
+  const location = `${town || "Courchevel"}, France`;
+  const guests = Number(html.match(/(\d+)\s*Guests/i)?.[1]) || 2;
+  const bedrooms = Number(html.match(/(\d+)\s*Bedrooms?/i)?.[1]) || Math.max(1, Math.ceil(guests / 2));
+  const bathrooms = Number(html.match(/(\d+)\s*Bathrooms?/i)?.[1]) || Math.max(1, Math.ceil(bedrooms / 2));
+  const photo = html.match(/\/cache\/photos\/\d+\/((?:photos_)?bien_[^"'>\s]+?\.(?:webp|jpg|jpeg|png))/i)?.[1];
+  const image = photo ? `${BASE}/cache/photos/837/${photo}` : "";
+  return {
+    slug,
+    title: name,
+    location,
+    price: "Price on request",
+    guests,
+    bedrooms,
+    bathrooms,
+    size: 0,
+    image,
+    overview: `${name} in ${location}.`,
+    gallery: image ? [image] : [],
+    keyFeatures: ["Ski locker", "Concierge service", "Parking space"],
+    servicesIncluded: WINTER_SERVICES,
+    availability: [{ range: "On request", price: "Price on request", status: "Available" }],
+    faqs: CHALET_FAQS,
+    locationLine: location,
+    mapLabel: town.split(" - ")[0] || "Courchevel",
+    source: "cimalpes",
+    externalId: html.match(/name="id_bien" value="(\d+)"/)?.[1],
+    category: entry.category,
+    cimalpesUrl: `${BASE}${entry.path}`,
+    alwaysListed: true,
+  };
 }
 
 export async function fetchCimalpesPublicCatalog(): Promise<{
@@ -258,6 +308,15 @@ export async function fetchCimalpesPublicCatalog(): Promise<{
     const existing = map.get(key);
     if (!existing) map.set(key, item);
     else if (item.premiumOnRequest) existing.premiumOnRequest = true;
+  }
+
+  const direct = (await Promise.all(DIRECT_LISTINGS.map(fetchDirectListing))).filter((p): p is StayProperty => !!p);
+  for (const item of direct) {
+    const map = item.category === "apartments" ? apartmentMap : chaletMap;
+    const key = item.externalId || item.slug;
+    const existing = map.get(key);
+    if (existing) existing.alwaysListed = true;
+    else map.set(key, item);
   }
 
   return {

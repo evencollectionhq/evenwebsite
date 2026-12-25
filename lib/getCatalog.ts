@@ -1,5 +1,6 @@
 import { getCimalpesStays } from "@/lib/cimalpes/client";
 import { enrichStayFromCimalpesPage } from "@/lib/cimalpes/enrichProperty";
+import { withLiveAvailability } from "@/lib/cimalpes/availability";
 import { buildWinterSeasonTabs, seasonTabs, STAYS, slugify } from "@/lib/catalog";
 import { getOwnProperties, mergeWithApi } from "@/lib/ownProperties";
 import type { StayProperty } from "@/lib/cimalpes/types";
@@ -125,7 +126,7 @@ export async function findLiveProperty(
   const found = match(category === "chalets" ? stays.chalets : stays.apartments);
   if (!found) return null;
   if (found.source !== "cimalpes" || !found.cimalpesUrl) return found;
-  const enriched = presentStay(await enrichStayFromCimalpesPage(found));
+  const enriched = presentStay(await withLiveAvailability(await enrichStayFromCimalpesPage(found)));
   // The listing names the village ("Courchevel - 1850"); the detail page only says "Courchevel".
   const town = found.location === "Courchevel" ? enriched.location : found.location;
   return { ...enriched, location: town, locationLine: town };
