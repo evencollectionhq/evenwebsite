@@ -17814,7 +17814,7 @@ var Even = (() => {
       open && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "pb-5 pr-10 max-w-2xl", style: { fontSize: "14px", lineHeight: "1.8", fontWeight: 400, color: "var(--color-text-primary)" }, children: a })
     ] });
   }
-  function EnquiryPanel({ price, onOpenChange, dsForceSent, dsOpen, season, category, subjectTitle }) {
+  function EnquiryPanel({ price, onOpenChange, dsForceSent, dsOpen, season, category, subjectTitle, arrivalDays }) {
     const [open, setOpen] = (0, import_react39.useState)(!!dsOpen || !!dsForceSent);
     const toggleOpen = (next) => {
       setOpen(next);
@@ -17847,10 +17847,10 @@ var Even = (() => {
           "aria-expanded": open,
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "text-[10px] tracking-[0.2em] uppercase text-muted-foreground", children: "From" }),
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "text-[10px] tracking-[0.2em] uppercase text-muted-foreground", children: /\d/.test(price) ? "From" : "Rate" }),
               /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "font-body leading-tight mt-1", style: { fontSize: "24px", fontWeight: 500, color: "var(--color-text-primary)" }, children: [
                 price.replace("From ", "").split(" / ")[0],
-                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { style: { fontSize: "12px", color: "var(--color-text-muted)", fontWeight: 400 }, children: " / week" })
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { style: { fontSize: "12px", color: "var(--color-text-muted)", fontWeight: 400 }, children: /\d/.test(price) ? " / week" : "" })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
@@ -17922,7 +17922,7 @@ var Even = (() => {
                   ] })
                 ] }),
                 ] }),
-                showCalendar && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "absolute z-50", style: { top: "100%", left: 0, border: "1px solid var(--color-border-strong)", marginTop: "4px", width: "100%", overflow: "hidden", background: "var(--color-bg-surface)" }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MiniCalendar, { value: dateRange, onChange: (v) => setDateRange(v), onClose: () => setShowCalendar(false) }) })
+                showCalendar && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "absolute z-50", style: { top: "100%", left: 0, border: "1px solid var(--color-border-strong)", marginTop: "4px", width: "100%", overflow: "hidden", background: "var(--color-bg-surface)" }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MiniCalendar, { value: dateRange, onChange: (v) => setDateRange(v), onClose: () => setShowCalendar(false), arrivalDays }) })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "font-body", style: { fontSize: "10px", letterSpacing: "0.16em", color: "var(--color-text-muted)", marginBottom: "6px", textTransform: "uppercase", fontWeight: 500 }, children: "Guests" }),
@@ -18052,7 +18052,7 @@ var Even = (() => {
     { flag: "\u{1F1F2}\u{1F1FE}", name: "Malaysia", code: "+60" },
     { flag: "\u{1F1F9}\u{1F1ED}", name: "Thailand", code: "+66" }
   ];
-  function MobileAccommodationSheet({ price, dsForceSent, dsOpen, season, category, subjectTitle }) {
+  function MobileAccommodationSheet({ price, dsForceSent, dsOpen, season, category, subjectTitle, arrivalDays }) {
     const [open, setOpen] = (0, import_react39.useState)(!!dsOpen || !!dsForceSent);
     const [sent, setSent] = (0, import_react39.useState)(!!dsForceSent);
     const [guests, setGuests] = (0, import_react39.useState)(2);
@@ -18101,10 +18101,10 @@ var Even = (() => {
           style: { borderTop: "1px solid var(--color-border)", background: "var(--color-bg-surface)", paddingBottom: "env(safe-area-inset-bottom, 0px)" },
           children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "flex items-center gap-3 px-4 py-3", children: [
             /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "min-w-0 flex-1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "text-[9px] tracking-[0.25em] uppercase leading-none", style: { color: "var(--color-text-muted)" }, children: "From" }),
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "text-[9px] tracking-[0.25em] uppercase leading-none", style: { color: "var(--color-text-muted)" }, children: /\d/.test(price) ? "From" : "Rate" }),
               /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("p", { className: "font-body leading-tight mt-0.5 truncate", style: { fontSize: "16px", color: "var(--color-text-primary)" }, children: [
                 displayPrice,
-                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { style: { fontSize: "12px", color: "var(--color-text-muted)" }, children: " / week" })
+                /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { style: { fontSize: "12px", color: "var(--color-text-muted)" }, children: /\d/.test(price) ? " / week" : "" })
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
@@ -18202,7 +18202,7 @@ var Even = (() => {
                 ] })
               ] }),
               ] }),
-              showCalendar && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { style: { position: "absolute", top: "100%", left: 0, right: 0, zIndex: 10, background: "var(--color-bg-surface)", border: "1px solid var(--color-border-strong)", borderRadius: "2px", marginTop: "4px" }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MiniCalendar, { value: dateRange, onChange: (v) => setDateRange(v), onClose: () => setShowCalendar(false) }) })
+              showCalendar && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { style: { position: "absolute", top: "100%", left: 0, right: 0, zIndex: 10, background: "var(--color-bg-surface)", border: "1px solid var(--color-border-strong)", borderRadius: "2px", marginTop: "4px" }, children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MiniCalendar, { value: dateRange, onChange: (v) => setDateRange(v), onClose: () => setShowCalendar(false), arrivalDays }) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { children: [
               /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { className: "font-body", style: lbl2, children: "Guests" }),
@@ -18408,12 +18408,29 @@ var Even = (() => {
   function MiniCalendar({
     value,
     onChange,
-    onClose
+    onClose,
+    arrivalDays
   }) {
     const today = /* @__PURE__ */ new Date();
     today.setHours(0, 0, 0, 0);
-    const [viewYear, setViewYear] = (0, import_react39.useState)(today.getFullYear());
-    const [viewMonth, setViewMonth] = (0, import_react39.useState)(today.getMonth());
+    const freeSet = arrivalDays && arrivalDays.length ? new Set(arrivalDays) : null;
+    const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const firstFree = freeSet ? [...freeSet].sort().map((iso) => new Date(`${iso}T00:00:00`)).find((d) => d >= today) : null;
+    const startView = firstFree || today;
+    const [viewYear, setViewYear] = (0, import_react39.useState)(startView.getFullYear());
+    const [viewMonth, setViewMonth] = (0, import_react39.useState)(startView.getMonth());
+    const validEnd = (d) => {
+      if (!freeSet || !value?.from) return false;
+      const n = Math.round((d - value.from) / 864e5);
+      if (n <= 0 || n % 7) return false;
+      for (let k = 0; k < n; k += 7) {
+        const s2 = new Date(value.from);
+        s2.setDate(s2.getDate() + k);
+        if (!freeSet.has(isoOf(s2))) return false;
+      }
+      return true;
+    };
+    const dayAllowed = (d) => !freeSet || freeSet.has(isoOf(d)) || (!!value?.from && !value?.to && validEnd(d));
     const MONTHS3 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const DAY_HDR3 = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
     const prevMonth = () => {
@@ -18432,6 +18449,11 @@ var Even = (() => {
       const clicked = new Date(viewYear, viewMonth, day);
       clicked.setHours(0, 0, 0, 0);
       if (clicked < today) return;
+      if (!dayAllowed(clicked)) return;
+      if (freeSet && value?.from && !value?.to && !validEnd(clicked)) {
+        onChange({ from: clicked });
+        return;
+      }
       if (value?.from && value?.to) {
         onChange({ from: clicked });
       } else if (value?.from && !value?.to) {
@@ -18465,7 +18487,7 @@ var Even = (() => {
         if (day === null) return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { style: { height: "30px" } }, `e${i}`);
         const d = new Date(viewYear, viewMonth, day);
         d.setHours(0, 0, 0, 0);
-        const past = d < today;
+        const past = d < today || !dayAllowed(d);
         const isFrom = value?.from ? sameDay2(d, value.from) : false;
         const isTo = value?.to ? sameDay2(d, value.to) : false;
         const inRange = value?.from && value?.to ? d > value.from && d < value.to : false;

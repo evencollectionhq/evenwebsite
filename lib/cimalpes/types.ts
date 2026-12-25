@@ -35,4 +35,6 @@ export type StayProperty = {
   premiumOnRequest?: boolean;
   /** Listed whatever its price (owners EVEN works with directly). */
   alwaysListed?: boolean;
+  /** Free arrival days from the partner calendar (ISO dates), for the enquiry date picker. */
+  arrivalDays?: string[];
 };

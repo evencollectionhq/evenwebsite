@@ -59,5 +59,6 @@ export async function withLiveAvailability(property: StayProperty): Promise<Stay
   if (!days) return property;
   const price = /\d/.test(property.price) ? `From ${property.price.replace(/^from\s+/i, "")}` : "On request";
   const rows = buildAvailabilityChart(days, price);
-  return rows.length ? { ...property, availability: rows } : { ...property, availability: [{ range: "This season", price, status: "Fully booked" }] };
+  const availability = rows.length ? rows : [{ range: "This season", price: "—", status: "Fully booked" }];
+  return { ...property, availability, arrivalDays: days };
 }

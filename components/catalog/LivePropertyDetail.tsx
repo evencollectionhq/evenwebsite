@@ -275,6 +275,7 @@ export function LivePropertyDetail({
                   season={season}
                   category={category}
                   subjectTitle={property.title}
+                  arrivalDays={property.arrivalDays}
                 />
               </aside>
             </div>
@@ -312,6 +313,7 @@ export function LivePropertyDetail({
         season={season}
         category={category}
         subjectTitle={property.title}
+        arrivalDays={property.arrivalDays}
       />
     </>
   );
