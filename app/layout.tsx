@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import { SiteShell } from "@/components/providers/SiteShell";
 import { DS_BUNDLE_CSS, DS_BUNDLE_JS, EVEN_OVERRIDES_CSS, EVEN_FORM_SUBMIT_JS } from "@/lib/ds-version";
-import { getTransferModels } from "@/lib/ownTransfers";
-import { getHotelsBySeason } from "@/lib/ownHotels";
-import { getRestaurantsBySeason } from "@/lib/ownRestaurants";
 
 export const metadata: Metadata = {
   title: {
@@ -28,14 +24,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+// The EVEN site chrome and its data live in app/(site)/layout.tsx, so the white-label
+// guide (app/guide) gets none of it.
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [transferModels, hotelsBySeason, restaurantsBySeason] = await Promise.all([
-    getTransferModels(),
-    getHotelsBySeason(),
-    getRestaurantsBySeason(),
-  ]);
 
   return (
     <html lang="en">
@@ -57,13 +50,7 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col antialiased">
         <Script src={EVEN_FORM_SUBMIT_JS} strategy="beforeInteractive" />
-        <SiteShell
-          transferModels={transferModels}
-          hotelsBySeason={hotelsBySeason}
-          restaurantsBySeason={restaurantsBySeason}
-        >
-          {children}
-        </SiteShell>
+        {children}
       </body>
     </html>
   );
